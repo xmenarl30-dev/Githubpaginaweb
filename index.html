@@ -1,1 +1,1093 @@
-<h1>Github pagina web</h1>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ILIA BEAUTY — Maquillaje limpio, suave con tu piel</title>
+  <meta name="description" content="ILIA BEAUTY Mazatlán: maquillaje limpio para tu piel, sin parabenos y libre de crueldad. Productos y sets con envío y atención por WhatsApp.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #fff9f7;
+      --bg-warm: #faf6f3;
+      --sec: #f3e6e0;
+      --white: #ffffff;
+      --border: #e5d5cd;
+      --ink: #1a1a1a;
+      --ink-warm: #2b1a1a;
+      --muted: #6b6b6b;
+      --accent: #7a1f3d;
+      --accent-dark: #5e162e;
+      --accent-footer: #7a1f2a;
+      --serif: 'Playfair Display', Georgia, serif;
+      --sans: 'Inter', system-ui, -apple-system, sans-serif;
+      --radius: 16px;
+      --radius-sm: 10px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 84px;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    h1, h2, h3 {
+      font-family: var(--serif);
+      color: var(--ink-warm);
+      line-height: 1.15;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 12px 26px;
+      border-radius: var(--radius-sm);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: var(--white);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background-color: var(--white);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .btn-outline:hover {
+      background-color: var(--sec);
+    }
+
+    /* Header */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      font-family: var(--serif);
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+    }
+
+    .main-nav {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .main-nav a {
+      font-size: 0.9375rem;
+      font-weight: 500;
+      color: var(--ink);
+      transition: color 0.2s ease;
+    }
+
+    .main-nav a:hover,
+    .main-nav a.active {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .cart-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 8px 16px;
+      border-radius: 9999px;
+      background: var(--sec);
+      border: 1px solid var(--border);
+      color: var(--accent);
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+
+    .menu-toggle {
+      display: none;
+      width: 44px;
+      height: 44px;
+      align-items: center;
+      justify-content: center;
+      background: var(--sec);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      color: var(--accent);
+    }
+
+    .mobile-nav {
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      padding: 16px 24px 24px;
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .mobile-nav.open {
+      display: flex;
+    }
+
+    .mobile-nav a {
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .mobile-nav a:hover {
+      background: var(--sec);
+      color: var(--accent);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 128px 0 80px;
+      background: linear-gradient(135deg, var(--bg) 0%, var(--sec) 100%);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .hero-kicker {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.35rem, 4.8vw, 3.5rem);
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .hero-desc {
+      color: var(--muted);
+      font-size: 1.0625rem;
+      margin-bottom: 28px;
+      max-width: 520px;
+    }
+
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .hero-badge {
+      padding: 6px 14px;
+      border-radius: 9999px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--ink-warm);
+    }
+
+    .hero-media {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: 0 20px 44px rgba(122, 31, 61, 0.1);
+    }
+
+    .hero-media img {
+      width: 100%;
+      height: 460px;
+      object-fit: cover;
+      border-radius: 12px;
+    }
+
+    /* Sections */
+    .section {
+      padding: 80px 0;
+    }
+
+    .section.alt {
+      background-color: var(--bg-warm);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-head {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto 48px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(2rem, 3.8vw, 2.75rem);
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+    }
+
+    /* Favorites & Catalog Cards */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .product-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 30px rgba(122, 31, 61, 0.08);
+    }
+
+    .product-card.hidden-card {
+      display: none;
+    }
+
+    .product-img-box {
+      background: var(--sec);
+      padding: 24px;
+      height: 250px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .product-img-box img {
+      max-height: 200px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .product-body {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .product-cat {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .product-body h3 {
+      font-size: 1.25rem;
+      font-weight: 600;
+    }
+
+    .product-desc {
+      font-size: 0.9375rem;
+      color: var(--muted);
+      flex: 1;
+    }
+
+    .product-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 12px;
+      margin-top: 6px;
+      border-top: 1px solid var(--sec);
+    }
+
+    .price {
+      font-size: 1.125rem;
+      font-weight: 700;
+      color: var(--accent-footer);
+    }
+
+    .btn-add {
+      min-height: 40px;
+      padding: 8px 18px;
+      border-radius: var(--radius-sm);
+      background: var(--accent);
+      color: var(--white);
+      border: none;
+      font-size: 0.875rem;
+      font-weight: 600;
+      transition: background-color 0.2s ease;
+    }
+
+    .btn-add:hover {
+      background: var(--accent-dark);
+    }
+
+    .btn-add.added {
+      background: #2e6b4f;
+    }
+
+    /* Filter Bar */
+    .filter-bar {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 36px;
+    }
+
+    .filter-btn {
+      min-height: 44px;
+      padding: 8px 20px;
+      border-radius: 9999px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      color: var(--ink-warm);
+      font-size: 0.875rem;
+      font-weight: 600;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .filter-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--white);
+    }
+
+    /* Why ILIA / Nosotros */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .pillar-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px 28px;
+      text-align: center;
+    }
+
+    .pillar-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 9999px;
+      background: var(--sec);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      margin: 0 auto 18px;
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    .pillar-card h3 {
+      font-size: 1.375rem;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .pillar-card p {
+      color: var(--muted);
+      font-size: 0.9375rem;
+    }
+
+    /* Contact */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 48px;
+      align-items: start;
+    }
+
+    .contact-info h2 {
+      font-size: clamp(2rem, 3.8vw, 2.75rem);
+      color: var(--accent);
+      margin: 10px 0 16px;
+    }
+
+    .contact-info p {
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+
+    .order-summary-box {
+      background: var(--sec);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      margin-bottom: 24px;
+    }
+
+    .order-summary-box h3 {
+      font-size: 1.125rem;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .order-list {
+      font-size: 0.9375rem;
+      color: var(--ink-warm);
+      margin-bottom: 14px;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .form-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 36px;
+      box-shadow: 0 14px 32px rgba(122, 31, 61, 0.06);
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field label {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--ink-warm);
+    }
+
+    .field input,
+    .field textarea {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.5;
+    }
+
+    .field input:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: var(--white);
+    }
+
+    .field textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--accent-footer);
+      color: var(--white);
+      padding: 40px 24px;
+      text-align: center;
+    }
+
+    .footer-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .footer-title {
+      font-family: var(--serif);
+      font-size: 1.25rem;
+      font-weight: 600;
+    }
+
+    .footer-sub {
+      font-size: 0.875rem;
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .hero-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .grid-3,
+      .pillars-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .main-nav,
+      .header-actions {
+        display: none;
+      }
+
+      .menu-toggle {
+        display: inline-flex;
+      }
+
+      .hero {
+        padding: 112px 0 56px;
+      }
+
+      .hero-media img {
+        height: 320px;
+      }
+
+      .grid-3,
+      .pillars-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .form-card {
+        padding: 24px 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header fijo -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#inicio" class="brand">ILIA BEAUTY</a>
+
+      <nav class="main-nav" aria-label="Navegación principal">
+        <a href="#inicio" class="active">Inicio</a>
+        <a href="#productos">Productos</a>
+        <a href="#nosotros">Nosotros</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#contacto" class="cart-pill" aria-label="Ver pedido actual">
+          <span>Pedido:</span>
+          <strong id="cart-count">0</strong>
+        </a>
+      </div>
+
+      <button class="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-nav">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <nav id="mobile-nav" class="mobile-nav" aria-label="Menú móvil">
+      <a href="#inicio">Inicio</a>
+      <a href="#productos">Productos</a>
+      <a href="#nosotros">Nosotros</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 1. HERO / INICIO -->
+    <section id="inicio" class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="hero-kicker">SKIN-FIRST CLEAN COSMETICS // MAZATLÁN</span>
+          <h1>Maquillaje limpio, suave con tu piel.</h1>
+          <p class="hero-desc">
+            Maquillaje limpio para tu piel, con foto, descripción y características antes de comprar. Fórmulas ligeras que cuidan y respiran contigo.
+          </p>
+          <div class="hero-ctas">
+            <a href="#productos" class="btn btn-primary">Explorar productos</a>
+            <a href="#nosotros" class="btn btn-outline">¿Por qué ILIA?</a>
+          </div>
+          <div class="hero-badges">
+            <span class="hero-badge">100% Cruelty Free</span>
+            <span class="hero-badge">Sin Parabenos</span>
+            <span class="hero-badge">Pedidos por WhatsApp</span>
+          </div>
+        </div>
+
+        <div class="hero-media">
+          <img src="img/hero-ilia.webp" alt="Belleza que se siente tuya — ILIA BEAUTY">
+        </div>
+      </div>
+    </section>
+
+    <!-- NUESTROS FAVORITOS -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Nuestros favoritos</h2>
+          <p>Los esenciales más buscados para una rutina luminosa y natural.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="product-card">
+            <div class="product-img-box">
+              <img src="img/balmy-tint.webp" alt="Balmy Tint Hydrating Lip Balm">
+            </div>
+            <div class="product-body">
+              <span class="product-cat">Favorito</span>
+              <h3>Balmy Tint Hydrating Lip Balm</h3>
+              <p class="product-desc">Bálsamo labial hidratante con un toque de color natural.</p>
+              <div class="product-footer">
+                <span class="price">$760 MXN</span>
+                <button type="button" class="btn-add" data-item="Balmy Tint Hydrating Lip Balm ($760 MXN)">Añadir</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="product-img-box">
+              <img src="img/sunset-edit.webp" alt="The Sunset Makeup Edit">
+            </div>
+            <div class="product-body">
+              <span class="product-cat">Favorito</span>
+              <h3>The Sunset Makeup Edit</h3>
+              <p class="product-desc">Selección curada para un look cálido y luminoso de atardecer.</p>
+              <div class="product-footer">
+                <span class="price">$3,081 MXN</span>
+                <button type="button" class="btn-add" data-item="The Sunset Makeup Edit ($3,081 MXN)">Añadir</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="product-img-box">
+              <img src="img/eyeshadow-palette.webp" alt="Eyeshadow Palette">
+            </div>
+            <div class="product-body">
+              <span class="product-cat">Favorito</span>
+              <h3>Eyeshadow Palette</h3>
+              <p class="product-desc">Paleta de sombras minerales suaves, pigmentadas y fáciles de difuminar.</p>
+              <div class="product-footer">
+                <span class="price">$1,075 MXN</span>
+                <button type="button" class="btn-add" data-item="Eyeshadow Palette ($1,075 MXN)">Añadir</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. CATÁLOGO DE PRODUCTOS Y SETS -->
+    <section id="productos" class="section alt">
+      <div class="container">
+        <div class="section-head">
+          <h2>Nuestros Productos &amp; Sets</h2>
+          <p>Elige tus favoritos y arma tu pedido directo para cotizar o pedir por WhatsApp.</p>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="Filtrar catálogo">
+          <button type="button" class="filter-btn active" data-filter="todos">Todos (9)</button>
+          <button type="button" class="filter-btn" data-filter="productos">Nuestros Productos (6)</button>
+          <button type="button" class="filter-btn" data-filter="sets">Nuestros Sets (3)</button>
+        </div>
+
+        <div class="grid-3">
+          <!-- Productos (6) -->
+          <article class="product-card catalog-item" data-cat="productos">
+            <div class="product-img-box">
+              <img src="img/priming-serum.webp" alt="Priming Serum">
+            </div>
+            <div class="product-body">
+              <span class="product-cat">Producto</span>
+              <h3>Priming Serum</h3>
+              <p class="product-desc">Prebase en sérum que hidrata, suaviza y prepara la piel antes del maquillaje.</p>
+              <div class="product-footer">
+                <span class="price">$1,000 MXN</span>
+                <button type="button" class="btn-add" data-item="Priming Serum ($1,000 MXN)">Añadir</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card catalog-item" data-cat="productos">
+            <div class="product-img-box">
+              <img src="img/lip-wrap-mask.webp" alt="Lip Wrap Overnight Mask">
+            </div>
+            <div class="product-body">
+              <span class="product-cat">Producto</span>
+              <h3>Lip Wrap Overnight Mask</h3>
+              <p class="product-desc">Mascarilla nocturna reparadora que deja los labios suaves y nutridos.</p>
+              <div class="product-footer">
+                <span class="price">$620 MXN</span>
+                <button type="button" class="btn-add" data-item="Lip Wrap Overnight Mask ($620 MXN)">Añadir</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card catalog-item" data-cat="productos">
+            <div class="product-img-box">
+              <img src="img/soft-foaming-cleanser.webp" alt="Soft Foaming Cleanser">
+            </div>
+            <div class="product-body">
+              <span class="product-cat">Producto</span>
+              <h3>Soft Foaming Cleanser</h3>
+              <p class="product-desc">Espuma limpiadora suave que retira impurezas sin resecar tu piel.</p>
+              <div class="product-footer">
+                <span class="price">$760 MXN</span>
+                <button type="button" class="btn-add" data-item="Soft Foaming Cleanser ($760 MXN)">Añadir</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card catalog-item" data-cat="productos">
+            <div class="product-img-box">
+              <img src="img/serum-sunscreen.webp" alt="Serum Mineral Sunscreen">
+            </div>
+            <div class="product-body">
+              <span class="product-cat">Producto</span>
+              <h3>Serum Mineral Sunscreen</h3>
+              <p class="product-desc">Protector solar mineral en textura sérum ligera, sin rastro blanco.</p>
+              <div class="product-footer">
+                <span class="price">$1,040 MXN</span>
+                <button type="button" class="btn-add" data-item="Serum Mineral Sunscreen ($1,040 MXN)">Añadir</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card catalog-item" data-cat="productos">
+            <div class="product-img-box">
+              <img src="img/brow-pencil.webp" alt="Micro-Tip Brow Pencil">
+            </div>
+            <div class="product-body">
+              <span class="product-cat">Producto</span>
+              <h3>Micro-Tip Brow Pencil</h3>
+              <p class="product-desc">Lápiz ultrafino para definir cejas trazo a trazo con acabado natural.</p>
+              <div class="product-footer">
+                <span class="price">$750 MXN</span>
+                <button type="button" class="btn-add" data-item="Micro-Tip Brow Pencil ($750 MXN)">Añadir</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card catalog-item" data-cat="productos">
+            <div class="product-img-box">
+              <img src="img/blush-duo.webp" alt="Blush is a Rush Duo">
+            </div>
+            <div class="product-body">
+              <span class="product-cat">Producto</span>
+              <h3>Blush is a Rush Duo</h3>
+              <p class="product-desc">Dúo de rubores cremosos y modulables para un rubor saludable.</p>
+              <div class="product-footer">
+                <span class="price">$1,400 MXN</span>
+                <button type="button" class="btn-add" data-item="Blush is a Rush Duo ($1,400 MXN)">Añadir</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Sets (3) -->
+          <article class="product-card catalog-item" data-cat="sets">
+            <div class="product-img-box">
+              <img src="img/complexion-color-set.webp" alt="The Complexion + Color Set">
+            </div>
+            <div class="product-body">
+              <span class="product-cat">Set</span>
+              <h3>The Complexion + Color Set</h3>
+              <p class="product-desc">Set completo para piel luminosa y toques de color en mejillas y labios.</p>
+              <div class="product-footer">
+                <span class="price">$3,600 MXN</span>
+                <button type="button" class="btn-add" data-item="The Complexion + Color Set ($3,600 MXN)">Añadir</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card catalog-item" data-cat="sets">
+            <div class="product-img-box">
+              <img src="img/sunset-edit.webp" alt="The Sunset Makeup Edit Set">
+            </div>
+            <div class="product-body">
+              <span class="product-cat">Set</span>
+              <h3>The Sunset Makeup Edit</h3>
+              <p class="product-desc">Edición práctica de esenciales para un acabado cálido de día y noche.</p>
+              <div class="product-footer">
+                <span class="price">$750 MXN</span>
+                <button type="button" class="btn-add" data-item="The Sunset Makeup Edit Set ($750 MXN)">Añadir</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card catalog-item" data-cat="sets">
+            <div class="product-img-box">
+              <img src="img/hero-set.webp" alt="The Hero Set">
+            </div>
+            <div class="product-body">
+              <span class="product-cat">Set</span>
+              <h3>The Hero Set</h3>
+              <p class="product-desc">Nuestros productos estrella reunidos en un solo kit para tu rutina diaria.</p>
+              <div class="product-footer">
+                <span class="price">$3,370 MXN</span>
+                <button type="button" class="btn-add" data-item="The Hero Set ($3,370 MXN)">Añadir</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. NOSOTROS / ¿POR QUÉ ILIA? -->
+    <section id="nosotros" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>¿Por qué ILIA?</h2>
+          <p>Maquillaje pensado para consentir tu piel con atención cercana en Mazatlán.</p>
+        </div>
+
+        <div class="pillars-grid">
+          <article class="pillar-card">
+            <div class="pillar-icon" aria-hidden="true">✦</div>
+            <h3>Maquillaje limpio</h3>
+            <p>Sin parabenos, sin crueldad, solo lo que tu piel necesita.</p>
+          </article>
+
+          <article class="pillar-card">
+            <div class="pillar-icon" aria-hidden="true">♥</div>
+            <h3>Hecho en Mazatlán</h3>
+            <p>Te atendemos cerquita, por WhatsApp, rápido y con cariño.</p>
+          </article>
+
+          <article class="pillar-card">
+            <div class="pillar-icon" aria-hidden="true">✿</div>
+            <h3>Suave con tu Piel</h3>
+            <p>Fórmulas ligeras que se sienten como si no trajeras nada.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. CONTACTO -->
+    <section id="contacto" class="section alt">
+      <div class="container contact-grid">
+        <div class="contact-info">
+          <span class="hero-kicker">CONTÁCTANOS</span>
+          <h2>¿Tienes dudas? Escríbenos</h2>
+          <p>Resolvemos tus preguntas sobre tonos, envíos en Mazatlán o cualquier producto de nuestra línea.</p>
+
+          <div class="order-summary-box">
+            <h3>Tu selección de pedido</h3>
+            <ul class="order-list" id="order-list">
+              <li>Aún no agregas productos. Puedes añadirlos desde el catálogo.</li>
+            </ul>
+            <!-- IMPORTANTE PARA XIMENA: Cambia 526690000000 por tu número real de WhatsApp -->
+            <a id="wa-order-link" href="https://wa.me/526690000000" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width:100%;">
+              Pedir por WhatsApp
+            </a>
+          </div>
+        </div>
+
+        <div class="form-card">
+          <!-- IMPORTANTE PARA XIMENA:
+               Cambia "TU_CODIGO" por tu código real de Formspree (por ejemplo: https://formspree.io/f/abcd1234)
+               para que los mensajes lleguen directo a tu correo. -->
+          <form class="contact-form" action="https://formspree.io/f/TU_CODIGO" method="POST">
+            <div class="field">
+              <label for="nombre">Nombre *</label>
+              <input type="text" id="nombre" name="nombre" placeholder="Tu nombre completo" required>
+            </div>
+
+            <div class="field">
+              <label for="correo">Correo *</label>
+              <input type="email" id="correo" name="correo" placeholder="tucorreo@ejemplo.com" required>
+            </div>
+
+            <div class="field">
+              <label for="mensaje">Mensaje *</label>
+              <textarea id="mensaje" name="mensaje" placeholder="Cuéntanos qué productos te interesan o en qué te podemos ayudar..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width:100%;">ENVIAR</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-title">ILIA BEAUTY — Maquillaje limpio, suave con tu piel.</div>
+      <div class="footer-sub">Hecho en Mazatlán • © 2026 ILIA BEAUTY Mazatlán • Pedidos por WhatsApp</div>
+    </div>
+  </footer>
+
+  <script>
+    // Menú móvil
+    const menuBtn = document.querySelector('.menu-toggle');
+    const mobileNav = document.getElementById('mobile-nav');
+    if (menuBtn && mobileNav) {
+      menuBtn.addEventListener('click', () => {
+        const isOpen = mobileNav.classList.toggle('open');
+        menuBtn.setAttribute('aria-expanded', String(isOpen));
+      });
+      mobileNav.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+          mobileNav.classList.remove('open');
+          menuBtn.setAttribute('aria-expanded', 'false');
+        });
+      });
+    }
+
+    // Filtros de catálogo
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const catalogItems = document.querySelectorAll('.catalog-item');
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        catalogItems.forEach(item => {
+          const show = filter === 'todos' || item.dataset.cat === filter;
+          item.classList.toggle('hidden-card', !show);
+        });
+      });
+    });
+
+    // Selección de pedido + enlace de WhatsApp dinámico
+    const selectedItems = [];
+    const cartCount = document.getElementById('cart-count');
+    const orderList = document.getElementById('order-list');
+    const waLink = document.getElementById('wa-order-link');
+    const waBase = 'https://wa.me/526690000000';
+
+    function renderOrder() {
+      cartCount.textContent = String(selectedItems.length);
+      if (selectedItems.length === 0) {
+        orderList.innerHTML = '<li>Aún no agregas productos. Puedes añadirlos desde el catálogo.</li>';
+        waLink.href = waBase;
+      } else {
+        orderList.innerHTML = selectedItems.map(item => `<li>• ${item}</li>`).join('');
+        const text = encodeURIComponent('Hola ILIA BEAUTY, me gustaría pedir:\n' + selectedItems.map(i => '- ' + i).join('\n'));
+        waLink.href = `${waBase}?text=${text}`;
+      }
+    }
+
+    document.querySelectorAll('.btn-add').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = btn.dataset.item;
+        selectedItems.push(item);
+        btn.textContent = 'Añadido ✓';
+        btn.classList.add('added');
+        setTimeout(() => {
+          btn.textContent = 'Añadir';
+          btn.classList.remove('added');
+        }, 1200);
+        renderOrder();
+      });
+    });
+  </script>
+</body>
+</html>
